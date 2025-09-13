@@ -1,0 +1,127 @@
+/* ==== Begin: Import ==== */
+@import url(https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css);
+@import url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css);
+@import url(https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap);
+/* ==== End: Import ==== */
+
+:root {
+    --primary: #4be;
+    --text: #333;
+    --font-family: "Roboto mono", monospace;
+}
+
+body,
+input,
+button {
+    font-family: var(--font-family);
+    color: var(--text);
+}
+
+
+#todos {
+    padding: 0;
+    list-style: none;
+}
+
+.container {
+    width: 600px;
+    max-width: 100%;
+    margin: auto;
+}
+
+.wrapper {
+    box-sizing: border-box;
+    padding: 20px;
+}
+
+.wrapper h1 {
+    text-align: center;
+}
+
+#form {
+    display: flex;
+    border-radius: 2px;
+    border: 1px solid;
+}
+
+#form input {
+    flex: 1;
+}
+
+#form input,
+#form button {
+    padding: 8px 16px;
+    background: transparent;
+    border: 0;
+    outline: 0;
+}
+
+
+#form button {
+    background: var(--primary);
+}
+
+#todos li {
+    display: flex;
+    margin: 8px 0;
+    border: 1px solid;
+    border-radius: 2px;
+}
+
+#todos input {
+    background: transparent;
+    border: 0;
+    outline: 0;
+    padding: 8px 16px;
+    flex: 1;
+    color: var(--primary);
+}
+
+#todos input.completed {
+    text-decoration: line-through;
+}
+
+#todos button {
+    border-radius: 0;
+    border: 0;
+    position: relative;
+    outline: 0;
+    background: transparent;
+}
+
+#todos button::before {
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    content: "";
+    height: 20px;
+    width: 2px;
+    background: #000;
+    display: block;
+    position: absolute;
+}
+
+#todos button i {
+    pointer-events: none;
+}
+
+#todos input:disabled {
+    pointer-events: none;
+    color: var(--text);
+}
+
+.settings {
+    position: absolute;
+    right: 8px;
+    font-size: 20px;
+    bottom: 8px;
+    display: none;
+}
+
+.settings i {
+    transition: transform .4s;
+}
+
+.settings:hover i {
+    transform: rotate(360deg);
+}
